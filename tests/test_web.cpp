@@ -102,6 +102,14 @@ int main()
         auto report = web::inspect(options, [&](const auto&, const auto&) { return weak; });
         require(report.dump().find("TOPSECRET") == std::string::npos, "JSON cookie redaction");
         require(web::markdown(report).find("TOPSECRET") == std::string::npos, "Markdown cookie redaction");
+        report["findings"] = Json::array();
+        require(web::markdown(report).find("Recorded hops: 1 | Review: 0 | Info: 0") != std::string::npos, "Empty summary");
+        auto item = issues.at(0);
+        for (const auto level : {"review", "info", "review"}) {
+            item["level"] = level;
+            report["findings"].push_back(item);
+        }
+        require(web::markdown(report).find("Recorded hops: 1 | Review: 2 | Info: 1") != std::string::npos, "Mixed summary");
         report["target"] = "<script>evil</script>\x1b[2J";
         const auto rendered = web::markdown(report);
         require(rendered.find("<script>") == std::string::npos && rendered.find('\x1b') == std::string::npos, "Markdown and control escaping");

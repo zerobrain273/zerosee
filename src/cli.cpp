@@ -75,6 +75,12 @@ ScanOptions parse_scan_arguments(int argc, char* argv[])
     bool concurrency_seen = false;
     for (int index = 3; index < argc; ++index) {
         const std::string_view argument(argv[index]);
+        if (argument == "--snapshot") {
+            if (!options.snapshot.empty() || ++index >= argc || !*argv[index])
+                throw std::invalid_argument("Specify --snapshot once with a file path");
+            options.snapshot = argv[index];
+            continue;
+        }
         if (argument == "--no-banner") {
             if (options.no_banner) { throw std::invalid_argument("Specify --no-banner only once."); }
             options.no_banner = true;

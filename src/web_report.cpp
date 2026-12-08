@@ -40,11 +40,19 @@ std::string md(const std::string& value)
 }
 std::string markdown(const Json& report)
 {
+    std::size_t review_count = 0;
+    std::size_t info_count = 0;
+    for (const auto& finding : report.at("findings")) {
+        if (finding.at("level") == "review") { ++review_count; }
+        if (finding.at("level") == "info") { ++info_count; }
+    }
     std::ostringstream text;
     text << "# zerosee web reconnaissance\n\n"
          << "Target: " << md(report.at("target").get<std::string>()) << "\n\n"
          << "Started (UTC): " << md(report.at("started_at").get<std::string>()) << "\n\n"
          << "Stop reason: " << md(report.at("stop_reason").get<std::string>()) << "\n\n"
+         << "Recorded hops: " << report.at("hops").size() << " | Review: " << review_count
+         << " | Info: " << info_count << "\n\n"
          << "## Scope\n\n";
     for (const auto& origin : report.at("scope")) { text << "- " << md(origin.get<std::string>()) << '\n'; }
     text << "\n## Responses\n";

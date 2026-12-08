@@ -4,6 +4,7 @@
 #include "cli.hpp"
 #include "banner.hpp"
 #include "scanner.hpp"
+#include "observations.hpp"
 #include "web.hpp"
 #include <unistd.h>
 #include <system_error>
@@ -11,8 +12,11 @@
 int main(int argc, char* argv[])
 {
     const auto is_help = [](std::string_view value) { return value == "-h" || value == "--help"; };
+    const std::string_view command = argc > 1 ? argv[1] : "";
+    const std::string_view target = argc > 2 ? argv[2] : "";
+    const bool scan_url = command == "scan" && target.find("://") != std::string_view::npos;
     bool help = argc == 1;
-    if (argc >= 2 && (is_help(argv[1]) || std::string_view(argv[1]) == "scan")) {
+    if (argc >= 2 && (is_help(command) || (command == "scan" && !scan_url))) {
         for (int i = 1; i < argc; ++i) { help = help || is_help(argv[i]); }
     }
     if (argc == 2 && (std::string_view(argv[1]) == "--version" || std::string_view(argv[1]) == "-V")) {
@@ -22,7 +26,12 @@ int main(int argc, char* argv[])
     if (help) {
         print_banner();
         std::cout << "Usage: zerosee scan <IPv4> -p <ports> [options]\n\n"
+                  << "       zerosee scan <http(s)://URL> [web options]\n"
                   << "Web reconnaissance: zerosee web <http(s)://URL> [options]\n"
+                  << "       zerosee shodan <IPv4> [--compare tcp.json]   Passive InternetDB lookup\n"
+                  << "       zerosee diff before.json after.json\n"
+                  << "       zerosee check report.json --policy zerosee.yml\n"
+                  << "       scan --snapshot PATH saves measured TCP states\n"
                   << "Web help: zerosee web -h\n\n"
                   << "  -h, --help           Show help (also: zerosee scan -h).\n"
                   << "  -V, --version        Show version.\n"
@@ -36,7 +45,30 @@ int main(int argc, char* argv[])
         return 0;
     }
     try {
-        if (argc >= 2 && std::string_view(argv[1]) == "web") { return web::run(argc, argv); }
+        if (command == "check") {
+            if (argc != 5 || std::string_view(argv[3]) != "--policy")
+                throw std::invalid_argument("Usage: zerosee check report.json --policy zerosee.yml");
+            return check_policy(argv[2], argv[4]);
+        }
+        if (command == "shodan") {
+            if (argc < 3) throw std::invalid_argument("Expected shodan IP [--compare tcp.json] [--record internetdb.json]");
+            std::string snapshot, record;
+            for (int i = 3; i < argc; i += 2) {
+                if (i + 1 >= argc || !*argv[i+1]) throw std::invalid_argument("Missing file path");
+                std::string_view flag(argv[i]);
+                if (flag == "--compare" && snapshot.empty()) snapshot = argv[i+1];
+                else if (flag == "--record" && record.empty()) record = argv[i+1];
+                else throw std::invalid_argument("Unknown or repeated shodan option");
+            }
+            show_shodan(argv[2], snapshot, record);
+            return 0;
+        }
+        if (command == "diff") {
+            if (argc != 4) { throw std::invalid_argument("Usage: zerosee diff before.json after.json"); }
+            compare_reports(argv[2], argv[3]);
+            return 0;
+        }
+        if (command == "web" || scan_url) { return web::run(argc, argv); }
         const auto options = parse_scan_arguments(argc, argv);
         if (isatty(STDOUT_FILENO) && !options.no_banner) {
             print_banner();
@@ -65,7 +97,17 @@ int main(int argc, char* argv[])
             }
             std::cout << std::endl;
         }
+        if (!options.snapshot.empty()) {
+            web::Json rows = web::Json::array();
+            for (std::size_t i = 0; i < results.size(); ++i)
+                rows.push_back({{"port", options.ports[i]}, {"state", state_name(results[i].state)}});
+            web::Json snapshot = {{"format", "zerosee-tcp-1"}, {"ip", options.target}, {"ports", std::move(rows)}};
+            web::write_new_file(options.snapshot, snapshot.dump() + "\n");
+        }
         return failed ? 1 : 0;
+    } catch (const web::Json::exception& error) {
+        std::cerr << "Invalid JSON data: " << web::safe_text(error.what()) << '\n';
+        return 2;
     } catch (const std::invalid_argument& error) {
         std::cerr << "Error: " << error.what() << "\nUse --help for usage.\n";
         return 2;

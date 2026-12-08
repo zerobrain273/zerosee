@@ -19,6 +19,16 @@ class WebCli(unittest.TestCase):
             self.assertIn("--allow-origin", result.stdout)
             self.assertIn("--ca-file", result.stdout)
 
+    def test_scan_url_routes_to_web(self):
+        for scheme in ("http", "https"):
+            url = f"{scheme}://localhost:8000/weak"
+            help_result = self.run_cli("scan", url, "-h")
+            self.assertEqual(help_result.returncode, 0)
+            self.assertIn("--allow-origin", help_result.stdout)
+            invalid = self.run_cli("scan", url, "--max-redirects", "11")
+            self.assertEqual(invalid.returncode, 2)
+            self.assertIn("--max-redirects", invalid.stderr)
+
     def test_invalid_inputs(self):
         for args in [(), ("example.test",), ("file:///etc/passwd",),
                      ("https://user:pass@example.test/",),
