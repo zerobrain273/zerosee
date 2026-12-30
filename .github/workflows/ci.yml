@@ -19,3 +19,10 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Demonstration
         run: python3 lab/demo.py
+      - name: Render synthetic release history
+        run: python3 tools/release_history.py demo --html reports/demo-login.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zerosee-policy-demo
+          path: reports/demo-login.html
+          if-no-files-found: error

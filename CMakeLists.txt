@@ -46,6 +46,12 @@ if(BUILD_TESTING)
     target_link_libraries(test_web PRIVATE zerosee_web)
     target_compile_options(test_web PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME visibility COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_visibility.py $<TARGET_FILE:zerosee>)
+    add_test(NAME release_history COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_release_history.py)
+    add_test(NAME release_replay COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools/release_history.py demo --binary $<TARGET_FILE:zerosee>)
+    add_test(NAME cookie_policy_contract COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_policy.py $<TARGET_FILE:zerosee>)
     add_test(NAME cookie_policy_demo COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/lab/policy_demo.py --binary $<TARGET_FILE:zerosee>)
     add_test(NAME web_unit COMMAND test_web)

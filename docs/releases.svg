@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" font-family="DejaVu Sans Mono,monospace" font-size="19" fill="#e9eef2">
+<title>zerosee · synthetic release history</title>
+<rect width="100%" height="100%" fill="#11171d"/>
+<text x="32" y="44" fill="#65dcb0" font-size="26">zerosee</text>
+<text x="182" y="44" fill="#e9eef2" font-size="23">GET /login</text>
+<text x="670" y="43" fill="#a0b0bf" font-size="16">SYNTHETIC REPLAY</text>
+<text x="34" y="92" fill="#a0b0bf" font-size="16">#</text>
+<text x="96" y="92" fill="#a0b0bf" font-size="16">RELEASE</text>
+<text x="358" y="92" fill="#a0b0bf" font-size="16">HTTP</text>
+<text x="478" y="92" fill="#a0b0bf" font-size="16">SESSION</text>
+<text x="670" y="92" fill="#a0b0bf" font-size="16">RESULT</text>
+<text x="867" y="92" fill="#a0b0bf" font-size="16">EXIT</text>
+<path d="M32 110H908" stroke="#303b44"/>
+<text x="34" y="142" fill="#a0b0bf" font-size="19">01</text>
+<text x="96" y="142" fill="#e9eef2" font-size="19">Baseline</text>
+<text x="358" y="142" fill="#e9eef2" font-size="19">200</text>
+<text x="478" y="142" fill="#e9eef2" font-size="19">SH</text>
+<text x="670" y="142" fill="#65dcb0" font-size="19">PASS</text>
+<text x="867" y="142" fill="#e9eef2" font-size="19">0</text>
+<path d="M32 158H908" stroke="#303b44"/>
+<text x="34" y="190" fill="#a0b0bf" font-size="19">02</text>
+<text x="96" y="190" fill="#e9eef2" font-size="19">Flag removed</text>
+<text x="358" y="190" fill="#e9eef2" font-size="19">200</text>
+<text x="478" y="190" fill="#e9eef2" font-size="19">-H</text>
+<text x="670" y="190" fill="#ff856e" font-size="19">FAIL</text>
+<text x="867" y="190" fill="#e9eef2" font-size="19">1</text>
+<path d="M32 206H908" stroke="#303b44"/>
+<text x="34" y="238" fill="#a0b0bf" font-size="19">03</text>
+<text x="96" y="238" fill="#e9eef2" font-size="19">Two cookies</text>
+<text x="358" y="238" fill="#e9eef2" font-size="19">200</text>
+<text x="478" y="238" fill="#e9eef2" font-size="19">SH / S-</text>
+<text x="670" y="238" fill="#ff856e" font-size="19">FAIL</text>
+<text x="867" y="238" fill="#e9eef2" font-size="19">1</text>
+<path d="M32 254H908" stroke="#303b44"/>
+<text x="34" y="286" fill="#a0b0bf" font-size="19">04</text>
+<text x="96" y="286" fill="#e9eef2" font-size="19">No session</text>
+<text x="358" y="286" fill="#e9eef2" font-size="19">200</text>
+<text x="478" y="286" fill="#e9eef2" font-size="19">—</text>
+<text x="670" y="286" fill="#f0c775" font-size="19">UNKNOWN</text>
+<text x="867" y="286" fill="#e9eef2" font-size="19">3</text>
+<path d="M32 302H908" stroke="#303b44"/>
+<text x="34" y="334" fill="#a0b0bf" font-size="19">05</text>
+<text x="96" y="334" fill="#e9eef2" font-size="19">Outage</text>
+<text x="358" y="334" fill="#e9eef2" font-size="19">503</text>
+<text x="478" y="334" fill="#e9eef2" font-size="19">—</text>
+<text x="670" y="334" fill="#f0c775" font-size="19">UNKNOWN</text>
+<text x="867" y="334" fill="#e9eef2" font-size="19">3</text>
+<path d="M32 350H908" stroke="#303b44"/>
+<text x="34" y="382" fill="#a0b0bf" font-size="19">06</text>
+<text x="96" y="382" fill="#e9eef2" font-size="19">Restored</text>
+<text x="358" y="382" fill="#e9eef2" font-size="19">200</text>
+<text x="478" y="382" fill="#e9eef2" font-size="19">SH</text>
+<text x="670" y="382" fill="#65dcb0" font-size="19">PASS</text>
+<text x="867" y="382" fill="#e9eef2" font-size="19">0</text>
+<text x="34" y="441" fill="#a0b0bf" font-size="16">S = Secure     H = HttpOnly     / = another Set-Cookie</text>
+</svg>

@@ -1,0 +1,52 @@
+:root {
+  --ink: #17272b;
+  --muted: #526569;
+  --line: #cbd4d2;
+  --mono: "DejaVu Sans Mono", monospace;
+  color: var(--ink);
+  background: #f6f7f3;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+body { margin: 0 }
+main { width: min(1050px, 91%); margin: auto; padding: 28px 0 }
+header, section, aside { display: flex; align-items: center; justify-content: space-between; gap: 20px }
+header { border-bottom: 2px solid; padding-bottom: 16px }
+header strong { display: flex; align-items: center; font: bold 23px var(--mono); letter-spacing: -1.5px }
+i { width: 23px; height: 23px; background: #e64931; margin-right: 10px;
+    clip-path: polygon(0 0,100% 0,100% 24%,42% 76%,100% 76%,100% 100%,0 100%,0 76%,58% 24%,0 24%) }
+small, thead, footer { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em }
+section { margin: 38px 0 26px; flex-wrap: wrap; overflow-wrap: anywhere }
+h1 { margin: 4px 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.15; letter-spacing: -.055em }
+.PASS { --tone: #09674f; --tint: #d5f1e7; --bar: #62d9b2 }
+.FAIL { --tone: #a52e1c; --tint: #ffe2dc; --bar: #ff806b }
+.UNKNOWN { --tone: #815302; --tint: #f8eaca; --bar: #f5ca72 }
+aside div { border-left: 1px solid var(--line); padding-left: 18px; font: bold 12px var(--mono); color: var(--tone) }
+aside strong { display: block; font-size: 32px; margin-bottom: 3px }
+article { background: var(--ink); color: white; padding: 24px; font: 14px/2 var(--mono); overflow-wrap: anywhere }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 21px }
+nav a { flex: 1 0 38px; border-top: 10px solid var(--bar); text-decoration: none; color: #d5dfde; font-size: 12px }
+nav a:hover, nav a:focus { background: #31464c; color: white }
+.table { overflow-x: auto; margin: 24px 0 }
+table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-size: 15px }
+td, th { padding: 13px 10px; border-bottom: 1px solid var(--line) }
+td:first-child, td:last-child, tbody th { font: 14px var(--mono) }
+td:first-child, td:last-child { color: var(--muted) }
+b { display: inline-block; font: bold 12px var(--mono); color: var(--tone); background: var(--tint);
+    padding: 5px 8px; border-radius: 3px }
+tr:target { background: #e5eceb }
+p, footer { font-size: 13px; color: var(--muted) }
+footer { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 15px; overflow-wrap: anywhere; text-transform: none }
+@media (max-width: 720px) {
+  article { padding: 16px }
+  thead { display: none }
+  tr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-bottom: 1px solid var(--line) }
+  th, td { border: none; padding: 5px; white-space: normal; overflow-wrap: anywhere }
+  td:nth-child(4), td:last-child { grid-column: 2/-1 }
+  table, tbody { display: block }
+}
+@media print {
+  :root { background: white; print-color-adjust: exact }
+  .table { overflow: visible }
+  table { white-space: normal; overflow-wrap: anywhere }
+  tr { break-inside: avoid }
+}

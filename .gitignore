@@ -4,3 +4,8 @@
 /reports/
 /lab/.certs/
 __pycache__/
+
+# Local measurements and release journals
+/tcp.json
+*.sqlite3
+*.sqlite3-*
